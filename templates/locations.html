@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Stored Locations</title>
+</head>
+<body>
+  <h2>🌎 Stored User Locations</h2>
+  <table border="1" cellpadding="6">
+    <tr>
+      <th>ID</th>
+      <th>Latitude</th>
+      <th>Longitude</th>
+      <th>Map Link</th>
+      <th>IP</th>
+      <th>Time</th>
+    </tr>
+    {% for loc in locations %}
+    <tr>
+      <td>{{ loc['id'] }}</td>
+      <td>{{ loc['latitude'] }}</td>
+      <td>{{ loc['longitude'] }}</td>
+      <td><a href="https://www.google.com/maps?q={{ loc['latitude'] }},{{ loc['longitude'] }}" target="_blank">Open in Google Maps</a></td>
+      <td>{{ loc['ip'] }}</td>
+      <td>{{ loc['server_timestamp'] }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</body>
+</html>

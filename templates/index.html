@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Auto Location Saver</title>
+</head>
+<body>
+  <h2>📍 Saving your location...</h2>
+  <p id="msg">Please wait...</p>
+
+  <script>
+    function sendLocation(lat, lon, acc) {
+      fetch('/save_location', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          latitude: lat,
+          longitude: lon,
+          accuracy: acc,
+          timestamp: new Date().toISOString()
+        })
+      }).then(res => res.json())
+        .then(data => {
+          document.getElementById('msg').innerText = "✅ Location saved!";
+        }).catch(err => {
+          document.getElementById('msg').innerText = "❌ Error saving location";
+        });
+    }
+
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(pos => {
+        sendLocation(pos.coords.latitude, pos.coords.longitude, pos.coords.accuracy);
+      }, err => {
+        document.getElementById('msg').innerText = "⚠️ Location permission denied";
+      });
+    } else {
+      document.getElementById('msg').innerText = "Geolocation not supported";
+    }
+  </script>
+</body>
+</html>
