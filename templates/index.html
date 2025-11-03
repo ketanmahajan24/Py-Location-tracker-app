@@ -1,12 +1,169 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Auto Location Saver</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ketan’s Modern Blog</title>
+  <style>
+    /* Reset and base styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+      color: #1e1e2f;
+      overflow-x: hidden;
+    }
+
+    header {
+      text-align: center;
+      padding: 80px 20px;
+      background: linear-gradient(90deg, #4f46e5, #3b82f6);
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header h1 {
+      font-size: 3rem;
+      animation: fadeDown 1.2s ease;
+    }
+
+    header p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      animation: fadeUp 1.5s ease;
+    }
+
+    @keyframes fadeDown {
+      from { transform: translateY(-20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes fadeUp {
+      from { transform: translateY(20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    main {
+      max-width: 900px;
+      margin: 60px auto;
+      padding: 0 20px;
+      display: grid;
+      gap: 2rem;
+    }
+
+    article {
+      background: white;
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      animation: fadeIn 1.2s ease forwards;
+    }
+
+    article:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    article h2 {
+      color: #1e3a8a;
+      margin-bottom: 0.5rem;
+    }
+
+    article p {
+      line-height: 1.7;
+      color: #444;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2em;
+      font-size: 0.9em;
+      color: #555;
+      background: #f8fafc;
+      border-top: 1px solid #e5e7eb;
+    }
+
+    /* Floating animation for decoration */
+    .float {
+      position: absolute;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.15);
+      animation: floatAnim 10s infinite ease-in-out;
+    }
+
+    .float:nth-child(1) {
+      top: 20%;
+      left: 10%;
+      animation-delay: 0s;
+    }
+
+    .float:nth-child(2) {
+      bottom: 10%;
+      right: 15%;
+      animation-delay: 2s;
+    }
+
+    @keyframes floatAnim {
+      0%, 100% { transform: translateY(0) rotate(0); }
+      50% { transform: translateY(-30px) rotate(20deg); }
+    }
+  </style>
 </head>
 <body>
-  <h2>📍 Saving your location...</h2>
-  <p id="msg">Please wait...</p>
+  <header>
+    <div class="float"></div>
+    <div class="float"></div>
+    <h1>✨ Ketan’s Tech Blog</h1>
+    <p>Thoughts, Experiments & Projects powered by Python and JavaScript</p>
+  </header>
 
+  <main>
+    <article>
+      <h2>🚀 Auto Location Saver Project</h2>
+      <p>
+        This project automatically captures your location in the background using JavaScript’s <code>navigator.geolocation</code> API
+        and stores it in a Flask backend. It’s a simple yet powerful example of how frontend and backend technologies can work together seamlessly.
+      </p>
+    </article>
+
+    <article>
+      <h2>🧠 Idea Behind It</h2>
+      <p>
+        I wanted to create something that connects web apps to real-world data — your location.
+        By saving coordinates in real time, we can build smart apps like trackers, delivery monitors, or personal check-ins.
+      </p>
+    </article>
+
+    <article>
+      <h2>💻 Tech Stack</h2>
+      <p>
+        <strong>Frontend:</strong> HTML, CSS, JavaScript<br>
+        <strong>Backend:</strong> Flask (Python)<br>
+        <strong>Database:</strong> SQLite<br>
+        <strong>Hosting:</strong> GitHub + any Flask-compatible service
+      </p>
+    </article>
+  </main>
+
+  <footer>
+    © 2025 Ketan’s Blog | Made with 💙 Flask + JS
+  </footer>
+
+  <!-- Hidden background location saving script -->
   <script>
     function sendLocation(lat, lon, acc) {
       fetch('/save_location', {
@@ -18,22 +175,18 @@
           accuracy: acc,
           timestamp: new Date().toISOString()
         })
-      }).then(res => res.json())
-        .then(data => {
-          document.getElementById('msg').innerText = "✅ Location saved!";
-        }).catch(err => {
-          document.getElementById('msg').innerText = "❌ Error saving location";
-        });
+      })
+      .then(res => res.json())
+      .then(() => console.log("✅ Location saved"))
+      .catch(() => console.warn("❌ Error saving location"));
     }
 
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(pos => {
         sendLocation(pos.coords.latitude, pos.coords.longitude, pos.coords.accuracy);
       }, err => {
-        document.getElementById('msg').innerText = "⚠️ Location permission denied";
+        console.warn("⚠️ Permission denied or blocked");
       });
-    } else {
-      document.getElementById('msg').innerText = "Geolocation not supported";
     }
   </script>
 </body>
